@@ -1,0 +1,795 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+        "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="fr"><!-- InstanceBegin template="/Templates/nvllePageSeconde.dwt" codeOutsideHTMLIsLocked="false" -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<meta name="author" content="CNRS" />
+<meta name="keywords" content="" />
+<meta name="description" content="L IDRIS est le centre majeur du CNRS pour le calcul numerique intensif de tres haute performance " />
+<!-- InstanceBeginEditable name="doctitle" -->
+
+    <title>IDRIS - Jean Zay : partitions Slurm GPU </title>
+<!-- InstanceEndEditable -->
+<link rel="shortcut icon" type="image/x-icon" href="/z-tools/newune/themes/CNRSTheme/images/favicon.ico" />
+<link rel="apple-touch-icon" href="/z-tools/newune/themes/CNRSTheme/images/apple-touch-icon.png"/>
+<link rel="stylesheet" href="/z-tools/newune/core/blankCore/css/blank.css" type="text/css" media="all" />
+<link rel="stylesheet" href="/z-tools/newune/themes/CNRSTheme/css/main.css" type="text/css" media="screen" />
+<link rel="stylesheet" href="/z-tools/newune/themes/CNRSTheme/css/print.css" type="text/css" media="print" />
+<!-- InstanceParam name="ie5" type="URL" value="../../fr/z-tools/newune/themes/CNRSTheme/css/debug-ie5.css" -->
+<!-- InstanceParam name="ie6" type="URL" value="../../fr/z-tools/newune/themes/CNRSTheme/css/debug-ie6.css" -->
+<!-- InstanceParam name="ie7" type="URL" value="../../fr/z-tools/newune/themes/CNRSTheme/css/debug-ie7.css" -->
+<!-- InstanceParam name="ie8" type="URL" value="../../fr/z-tools/newune/themes/CNRSTheme/css/debug-ie8.css" -->
+<!-- InstanceParam name="ie9" type="URL" value="../../fr/z-tools/newune/themes/CNRSTheme/css/debug-ie9.css" -->
+<!--[if IE 5]> <link rel="stylesheet" type="text/css" media="screen" href="../../fr/z-tools/newune/themes/CNRSTheme/css/debug-ie5.css"/> <![endif]-->
+<!--[if IE 6]> <link rel="stylesheet" type="text/css" media="screen" href="../../fr/z-tools/newune/themes/CNRSTheme/css/debug-ie6.css"/> <![endif]-->
+<!--[if IE 7]> <link rel="stylesheet" type="text/css" media="screen" href="../../fr/z-tools/newune/themes/CNRSTheme/css/debug-ie7.css"/> <![endif]-->
+<!--[if IE 8]> <link rel="stylesheet" type="text/css" media="screen" href="../../fr/z-tools/newune/themes/CNRSTheme/css/debug-ie8.css"/> <![endif]-->
+<!--[if IE 9]> <link rel="stylesheet" type="text/css" media="screen" href="../../fr/z-tools/newune/themes/CNRSTheme/css/debug-ie9.css"/> <![endif]-->
+<script type="text/javascript" src="/z-tools/newune/helpers/jquery-ui-1.8.13.custom/js/jquery-1.5.1.min.js"></script>
+<script type="text/javascript" src="/z-tools/newune/helpers/jquery-ui-1.8.13.custom/js/jquery-ui-1.8.13.custom.min.js"></script>
+<script type="text/javascript" src="/z-tools/newune/themes/CNRSTheme/scripts/scripts.js"></script>
+<script type="text/javascript" src="/z-tools/newune/themes/CNRSTheme/scripts/outils.js"></script>
+<!-- InstanceBeginEditable name="head" --><!-- InstanceEndEditable -->
+<!-- InstanceParam name="MENU" type="number" value="1" -->
+<!-- InstanceParam name="EN1CLIC" type="boolean" value="true" -->
+<!-- InstanceParam name="ADECOUVRIR" type="boolean" value="true" -->
+</head> 
+
+
+
+<!-- InstanceBeginEditable name="body" --><body class="r1011" class="pageweb" ><!-- InstanceEndEditable -->
+<div class="bodyWrapper" >
+
+	<div class="pageWrapper" >
+	<div id="page" class="page grid" >
+	<div class="pageContent">
+
+<!-- Header -->
+
+
+	
+		<div id="headerWrapper" ><!-- #BeginLibraryItem "/Library/HautPage.lbi" --><div id="header" >
+		<div id="headerContent" class="content">
+
+<!-- le logo cnrs -->	
+			
+			<h2><a id="top" class="logo"><img src="/z-tools/newune/themes/CNRSTheme/images/logocnrs2024.png" alt="cnrs, depasser les frontieres" width="214" height="150" /></a></h2>
+		 
+		
+<!-- la toolbar --><!-- #BeginLibraryItem "/Library/BarreOutilsHautPage.lbi" --><div class="toolbar">
+			<div class="blockContent">
+			 
+				<ul class="miniTools"> 
+					<li class="smaller"><a id="smaller" href="#smaller" title="réduire"><span class="accessibility">reduire</span></a></li>
+					<li class="bigger"><a id="bigger" href="#bigger" title="agrandir"><span class="accessibility">agrandir</span></a></li>
+					<li class="print"><a href="javascript:window.print();" title="imprimer"><span class="accessibility">imprimer</span></a></li>
+				</ul>
+
+
+
+
+
+
+
+
+
+
+
+				<ul class="shortCuts">
+					<li><a href="/">Accueil</a> | </li>
+					<li><a href="/eng/jean-zay/gpu/jean-zay-gpu-exec_partition_slurm-eng.html">English site</a> | </li>
+					<li><a href="/static/w3/search.html">Rechercher</a> | </li>
+					<!-- <li><a href="#plan">Plan</a></li> -->
+				</ul>
+				
+			
+			</div>
+			</div><!-- #EndLibraryItem --><!-- fin de toolbar -->
+                        <div class="toolbar2"></div>
+
+		<!-- la navigation --><div id="navigationPage" class="navigation">
+		  <h2 class="soustitre">
+		   Institut du développement et des ressources en informatique scientifique
+		  </h2>
+		  <h2 class="accessibility">Navigation du site</h2>
+		  <!-- menu cnrs -->
+		  </li><div id="menu-1" class="menu">
+		    <h3><!-- #BeginLibraryItem "/Library/TitreMenu1.lbi" -->
+		      <a href="javascript:void(0);">L'IDRIS</a><!-- #EndLibraryItem --></h3>
+		    
+		    <ul id="menu-1-1" class="deroulant"><!-- #BeginLibraryItem "/Library/Menu1.lbi" -->
+		      <li class="r101"><a href="/info/missions.html">Présentation</a></li>
+		      <li class="r102"><a href="/info/presentation.html">Plaquette </a></li>
+<!--		      <li class="r103"><a href="/publications/vingtans/">L'IDRIS a 20 ans </a></li>
+-->
+<li class="r104"><a href="/info/personnel/">Personnel</a></li>
+		      <li class="r105"><a href="/jean-zay/cpu/jean-zay-cpu-hw.html">Supercalculateur</a></li>
+		      <li class="r106"><a href="/formations/formations.html">Formations</a></li>
+		      <li class="r107"><a href="/annonces/idris-recrute.html">Travailler à l'IDRIS</a></li>
+		      <li class="r108"><a href="/info/nous-ecrire.html">Contacts</a></li>
+		      <li class="r109"><a href="/info/contacts/alleridris.html">Plan d'accès</a></li>
+		      <!-- #EndLibraryItem --></ul>
+		    </div>
+		  <!-- menu recherche -->
+		  <div id="menu-2" class="menu">
+		    <h3><!-- #BeginLibraryItem "/Library/TitreMenu2.lbi" --><a href="javascript:void(0);">Gestion des ressources</a><!-- #EndLibraryItem --></h3>
+		    
+		    <ul id="menu-1-2" class="deroulant"><!-- #BeginLibraryItem "/Library/Menu2.lbi" -->
+   		      <li class="r201"><a href="/info/gestion/gestion.html">Gestion scientifique</a></li>
+		      <li class="r202"><a href="/info/gestion/demandes-heures.html">Demande d'allocation d'heures</a></li>
+		      <li class="r203"><a href="/info/gestion/gestion-des-comptes.html">Gestion des comptes</a></li>
+               	      <li class="r204"><a href="/info/gestion/gestion-des-acces-a-l-idris.html">Enregistrement des machines</a></li>
+		      <li class="r205"><a href="/docs/formulaires.html">Formulaires</a></li>
+		      <li class="r206"><a href="/extranet.html">Extranet</a></li>
+		      <!--<li class="r209"><a href="http://www.genci.fr/sites/default/files/Livret-information-Genci.pdf">Livret d'information GENCI</a></li> -->
+		      <!-- <li class="r205"><a href="../partenariats/alliances">GENCI</a></li> -->
+		    </ul>
+		    </div>
+		  <!-- menu travailler au cnrs -->
+		  <div id="menu-3" class="menu">
+		    <h3><!-- #BeginLibraryItem "/Library/TitreMenu3.lbi" -->
+		      <a href="javascript:void(0);">Espace utilisateurs</a><!-- #EndLibraryItem --></h3>
+		    
+		    <ul id="menu-1-3" class="deroulant"><!-- #BeginLibraryItem "/Library/Menu3.lbi" -->
+        	      <li class="r307"><a href="/su/debutant.html">Nouvel utilisateur</a></li>
+   		      <li class="r300"><a href="/status.html">Disponibilité des machines</a></li>
+		      <li class="r308"><a href="/jean-zay/">Jean Zay</a></li>
+        	      <li class="r305"><a href="/simulato/index.html">Simulation atomistique</a></li>
+        	      <li class="r306"><a href="/ia/index.html">Intelligence artificielle</a></li>
+        	      <li class="r308"><a href="/faqs/">FAQ</a></li>
+        	      <li class="r309"><a href="/su/assist.html">Assistance</a></li>
+        	      <li class="r306"><a href="/flash-info.html">Flash Info</a></li>
+        	      <li class="r310"><a href="/support_avance.html">Support avanc&eacute;</a></li>
+        	      <li class="r311"><a href="/cu.html">Comité des utilisateurs</a></li>
+              <!-- #EndLibraryItem --></ul>
+		    </div>
+		  <!-- menu espace actualités -->
+		  <div id="menu-4" class="menu">
+		    <h3><!-- #BeginLibraryItem "/Library/TitreMenu4.lbi" --><a href="javascript:void(0);">Actualités</a><!-- #EndLibraryItem --></h3>
+		    
+		    <ul id="menu-1-4" class="deroulant"><!-- #BeginLibraryItem "/Library/Menu4.lbi" -->
+		      <li class="r402"><a href="/jean-zay/revue-de-presse.html">Revue de presse</a></li>
+		      <li class="r401"><a href="/hpc/">Actualités HPC</a></li>
+		      <li class="r401"><a href="/ia/actualites-ia.html">Actualités IA</a></li>
+		      <li class="r402"><a href="/minerva.html">Projet Minerva</a></li>
+		      <li class="r404"><a href="/annonces/idris-fete-de-la-science.html">F&ecirc;te de la science</a><li>
+<!--
+<li class="r403"><a href="/lalettre.html">La lettre de l'IDRIS</a></li> 
+<li class="r404"><a href="/docs/docu/grandschallenges2012.html">Grands Challenges IDRIS</a></li> 
+<li class="r405"><a href="/docs/docu/publiusers/">Publications utilisateurs</a></li>  
+<li class="r404"><a href="/annonces/medaille-cristal.html">Distinctions</a></li> 
+-->
+		      <!-- #EndLibraryItem --></ul>
+		    </div>
+		  </div><!-- fin de navigation -->
+			
+		
+			
+	
+		<div class="clearer"><hr /></div>
+			
+			
+		</div><!-- fin div #headerContent -->
+		</div><!-- #EndLibraryItem --><!-- fin div #header -->
+		</div><!-- fin div #headerWrapper -->
+		
+		
+<!-- Main -->		
+		
+		<div class="mainWrapper" >
+		<div id="main-ss-menu" class="main-ss-menu" >
+		<div class="mainContent">
+		
+
+		<!-- Bandeau illustration -->
+
+
+	<div class="banner bandeauIllustration">
+		<!-- InstanceBeginEditable name="visuel" --><img src="/z-tools/newune/content/images/seconde/2.jpg" alt="image" width="948" height="165" />
+<!-- InstanceEndEditable -->
+	</div><!-- fin bandeauIllustration -->
+	
+
+
+
+
+
+
+
+
+
+<!-- Le document -->	
+
+	<div id="document" class="block right document-ss-menu">
+	
+	
+	<!-- Fil d'Ariane -->	
+
+		<div class="filAriane">&nbsp;</div>
+		
+		<div class="margeDoc">
+
+		  <div class="clearer">&nbsp;</div>
+
+		<!-- test html -->			
+
+<div class="dokuidris">
+
+                                                            <!-- wikipage start -->
+
+
+<!-- cachefile /var/lib/dokuwiki/data/cache/8/8165e28fec50c4ede51c16e9b650824a.xhtml used -->
+<!-- TOC START -->
+<div id="dw__toc">
+<h3 class="toggle">Table des matières</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#jean_zaypartitions_slurm_gpu">Jean Zay : partitions Slurm GPU</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#les_partitions_disponibles">Les partitions disponibles</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#partition_v100_par_defaut">Partition V100 (par défaut)</a></div></li>
+<li class="level3"><div class="li"><a href="#partition_v100_gpu_p2">Partition V100 (gpu_p2)</a></div></li>
+<li class="level3"><div class="li"><a href="#partition_a100_gpu_p5">Partition A100 (gpu_p5)</a></div></li>
+<li class="level3"><div class="li"><a href="#partition_h100_gpu_p6">Partition H100 (gpu_p6)</a></div></li>
+<li class="level3"><div class="li"><a href="#recapitulatif_partitions">Récapitulatif partitions</a></div></li>
+<li class="level3"><div class="li"><a href="#autres_partitions">Autres partitions</a></div></li>
+<li class="level3"><div class="li"><a href="#faites_attention">Faites attention</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#les_qos_disponibles">Les QoS disponibles</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#pour_la_partition_v100">Pour la partition V100</a></div></li>
+<li class="level3"><div class="li"><a href="#pour_la_partition_a100">Pour la partition A100</a></div></li>
+<li class="level3"><div class="li"><a href="#pour_la_partition_h100">Pour la partition H100</a></div></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="jean_zaypartitions_slurm_gpu">Jean Zay : partitions Slurm GPU</h1>
+<div class="level1">
+
+</div>
+
+<h2 class="sectionedit2" id="les_partitions_disponibles">Les partitions disponibles</h2>
+<div class="level2">
+
+<p>
+Tous les projets DARI (Allocations Dynamiques AD, Allocations Régulières AR, …) ayant des heures GPU ont à leur disposition des partitions Slurm définies sur Jean Zay.
+</p>
+
+<p>
+<div id="gpu_p13"></div>
+</p>
+
+</div>
+
+<h3 class="sectionedit3" id="partition_v100_par_defaut">Partition V100 (par défaut)</h3>
+<div class="level3">
+
+<p>
+Les projets ayant des heures <strong>GPU V100</strong> ont accès <em class="u">par défaut</em> (si aucune partition n&#039;est précisée) à la partition <strong><a href="/jean-zay/cpu/jean-zay-cpu-hw.html#gpu_p13" class="wikilink1" title="web:jean-zay:cpu:jean-zay-cpu-hw">gpu_p13</a></strong> permettant d&#039;utiliser tous types de nœuds accélérés quadri-GPU à 160 Go de mémoire. Par défaut, le temps d&#039;exécution est de 10 minutes et il ne peut dépasser 100 heures (soit <code>--time=HH:MM:SS</code> ≤ 100:00:00 c.f. les <a href="#pour_la_partition_v100" title="web:jean-zay:gpu:jean-zay-gpu-exec_partition_slurm ↵" class="wikilink1">QoS pour V100</a> ci-dessous).
+</p>
+
+<p>
+Cette partition comprenant à la fois des <strong>GPU Nvidia V100</strong> ayant <strong>16 Go</strong> de mémoire et des <strong>GPU Nvidia V100</strong> ayant <strong>32 Go</strong> de mémoire, si vous désirez vous limiter à un seul type de GPU, vous devez le spécifier en ajoutant dans vos scripts l&#039;une des directives SLURM suivantes :
+</p>
+<ul>
+<li class="level1"><div class="li"> <code><a href="/jean-zay/cpu/jean-zay-cpu-hw.html#gpu_p13" class="wikilink1" title="web:jean-zay:cpu:jean-zay-cpu-hw">#SBATCH -C v100-16g</a></code> # pour sélectionner des nœuds ayant des GPU à <strong>16 Go</strong> de mémoire (i.e. <code>gpu_p3</code>)</div>
+</li>
+<li class="level1"><div class="li"> <code><a href="/jean-zay/cpu/jean-zay-cpu-hw.html#gpu_p13" class="wikilink1" title="web:jean-zay:cpu:jean-zay-cpu-hw">#SBATCH -C v100-32g</a></code> # pour sélectionner des nœuds ayant des GPU à <strong>32 Go</strong> de mémoire (i.e. <code>gpu_p1</code>)</div>
+</li>
+</ul>
+
+<p>
+<strong>Remarque importante</strong> : Si votre travail peut s&#039;exécuter indifféremment sur des GPU ayant 16 Go ou 32 Go de mémoire, il est préférable de ne pas cibler spécifiquement un type de nœud donné (i.e. ne pas spécifier d&#039;option <code>-C v100-16g</code> ou <code>-C v100-32g</code>) afin de limiter le temps d&#039;attente en queue de vos travaux. 
+</p>
+
+<p>
+<!--
+Jusqu'au 08/12/2020, les partitions ''gpu_p1'' et ''gpu_p3'' restaient définies comme précédemment :
+  * La partition **gpu_p1** était __automatiquement utilisée si aucune partition n'était précisée__, pour tous les travaux demandant des heures GPU. Elle permettait de lancer des calculs sur les nœuds accélérés **quadri-GPU** de Jean Zay où chaque GPU dispose de 32 Go de mémoire (seulement 16 Go avec **gpu_p3**). Par défaut, le temps d'exécution était de 10 minutes et il ne pouvait dépasser 100 heures (soit ''%%--time=HH:MM:SS%%'' ≤ 100:00:00 c.f. ci-dessous).
+  * La partition **gpu_p3** était accessible à tous les chercheurs ayant obtenu des heures GPU. Elle permettait de lancer des calculs sur les nœuds accélérés **quadri-GPU** de Jean Zay où chaque GPU dispose de 16 Go de mémoire (32 Go avec **gpu_p1**). Par défaut, le temps d'exécution était de 10 minutes et il ne pouvait dépasser 100 heures (soit ''%%--time=HH:MM:SS%%'' ≤ 100:00:00 c.f. ci-dessous).
+Partition décommissionnée le 23/01/2024 :
+  * La partition **[[web:jean-zay:cpu:jean-zay-cpu-hw#gpu_p4|gpu_p4]]** est accessible à tous les chercheurs qui ont effectué une demande d'heures **GPU V100** via les Accès Dynamiques (AD) ou les Accès Réguliers (projets DARI). Elle permet de lancer des calculs sur les 3 nœuds accélérés **octo-GPU** de Jean Zay qui sont équipés de **GPU Nvidia A100** reliés par une interconnexion PCI-Express et ayant **40 Go** de mémoire par GPU. Par défaut, le temps d'exécution est de 2 heures et il ne peut dépasser 20 heures (soit ''%%--time=HH:MM:SS%%'' ≤ 20:00:00 c.f. ci-dessous).\\ ATTENTION : Avec cette partition **gpu_p4**, vous ne pouvez utiliser que les [[web:jean-zay:gpu:jean-zay-gpu-logiciels-ia|environnements PyTorch et TensorFlow]] __à partir des versions ''pytorch-1.8.1'' et ''tensorflow-2.5.0''__ car ils sont compatibles avec les deux architectures **GPU Nvidia V100** et **GPU Nvidia A100**. De plus, cette partition ne disposant que de 3 nœuds (48 cœurs physiques et 8 GPU par nœud), elle est considérée comme une partition de test et de validation de la technologie A100 dans un premier temps. Merci de ne pas l'utiliser pour effectuer des exécutions de production intensive.
+-->
+</p>
+
+<p>
+<div id="gpu_p2"></div>
+</p>
+
+</div>
+
+<h3 class="sectionedit4" id="partition_v100_gpu_p2">Partition V100 (gpu_p2)</h3>
+<div class="level3">
+
+<p>
+La partition <strong><a href="/jean-zay/cpu/jean-zay-cpu-hw.html#gpu_p2" class="wikilink1" title="web:jean-zay:cpu:jean-zay-cpu-hw">gpu_p2</a></strong> est accessible à tous les chercheurs disposant d&#039;heures <strong>GPU V100</strong>. Elle permet de lancer des calculs sur les nœuds accélérés <strong>octo-GPU</strong> de Jean Zay. Ces nœuds sont équipés de <strong>GPU Nvidia V100</strong> avec <strong>32 Go</strong> de mémoire. Par défaut, le temps d&#039;exécution est de 10 minutes et il ne peut dépasser 100 heures (soit <code>--time=HH:MM:SS</code> ≤ 100:00:00 c.f. les <a href="#pour_la_partition_v100" title="web:jean-zay:gpu:jean-zay-gpu-exec_partition_slurm ↵" class="wikilink1">QoS pour V100</a> ci-dessous).<br/>
+
+Cette partition comporte des nœuds ayant <strong>360 Go</strong> de mémoire RAM et d&#039;autres en ayant <strong>720 Go</strong>. Suivant la quantité de mémoire requise par votre code, vous pouvez ciblez l&#039;une des deux sous-partitions suivantes :
+</p>
+<ul>
+<li class="level1"><div class="li"> La sous-partition <strong><a href="/jean-zay/cpu/jean-zay-cpu-hw.html#gpu_p2" class="wikilink1" title="web:jean-zay:cpu:jean-zay-cpu-hw">gpu_p2s</a></strong> donne accès au nœuds octo-GPU V100 à <strong>360 Go</strong> de mémoire.</div>
+</li>
+<li class="level1"><div class="li"> La sous-partition <strong><a href="/jean-zay/cpu/jean-zay-cpu-hw.html#gpu_p2" class="wikilink1" title="web:jean-zay:cpu:jean-zay-cpu-hw">gpu_p2l</a></strong> donne accès au nœuds octo-GPU V100 à <strong>720 Go</strong> de mémoire.</div>
+</li>
+</ul>
+
+<p>
+<strong>Remarque importante</strong> : Si votre travail n&#039;a pas besoin de plus de 360 Go de mémoire, il est préférable de ne pas cibler spécifiquement un type de nœud donné en spécifiant l&#039;option <strong>–partition=gpu_p2</strong> afin de limiter le temps d&#039;attente en queue de vos travaux. 
+</p>
+
+<p>
+<div id="gpu_p5"></div>
+</p>
+
+</div>
+
+<h3 class="sectionedit5" id="partition_a100_gpu_p5">Partition A100 (gpu_p5)</h3>
+<div class="level3">
+
+<p>
+La partition <strong><a href="/jean-zay/cpu/jean-zay-cpu-hw.html#gpu_p5" class="wikilink1" title="web:jean-zay:cpu:jean-zay-cpu-hw">gpu_p5</a></strong> est accessible à tous les chercheurs ayant obtenu des heures <strong>GPU A100</strong> via les Accès Dynamiques (AD) ou les Accès Réguliers (projets DARI). Elle permet de lancer des calculs sur les 52 nœuds accélérés <strong>octo-GPU</strong> de Jean Zay qui sont équipés de <strong>GPU Nvidia A100</strong> reliés par une interconnexion SXM4 et ayant <strong>80 Go</strong> de mémoire par GPU. Par défaut, le temps d&#039;exécution est de 10 minutes et il ne peut dépasser 20 heures (soit <code>--time=HH:MM:SS</code> ≤ 20:00:00 c.f. les <a href="#pour_la_partition_a100" title="web:jean-zay:gpu:jean-zay-gpu-exec_partition_slurm ↵" class="wikilink1">QoS pour A100</a> ci-dessous). Pour utiliser cette partition, vous devez spécifier la directive SLURM <strong><code>#SBATCH -C a100</code></strong> dans vos scripts.<br/>
+<strong>Attention</strong> : ces nœuds sont équipés de processeurs <strong>AMD Milan EPYC 7543</strong> (64 cœurs par nœud) contrairement aux autres nœuds qui comportent des processeurs Intel. Il est donc nécessaire de <strong>charger le module <code>arch/a100</code> (<code>module load arch/a100</code>) en premier</strong> pour avoir accès aux <a href="/jean-zay/cpu/jean-zay-cpu-doc_module.html#modules_compatibles_avec_la_partition_gpu_p5" class="wikilink1" title="web:jean-zay:cpu:jean-zay-cpu-doc_module">modules compatibles avec cette partition</a> <strong>et de recompiler vos codes</strong>.
+</p>
+
+<p>
+<div id="gpu_p6"></div>
+</p>
+
+</div>
+
+<h3 class="sectionedit6" id="partition_h100_gpu_p6">Partition H100 (gpu_p6)</h3>
+<div class="level3">
+
+<p>
+La partition <strong><a href="/jean-zay/cpu/jean-zay-cpu-hw.html#gpu_p6" class="wikilink1" title="web:jean-zay:cpu:jean-zay-cpu-hw">gpu_p6</a></strong> est accessible à tous les chercheurs ayant obtenu des heures <strong>GPU H100</strong> via les Accès Dynamiques (AD) ou les Accès Réguliers (projets DARI). Elle permet de lancer des calculs sur les 364 nœuds accélérés <strong>quadri-GPU</strong> de Jean Zay qui sont équipés de <strong>GPU Nvidia H100</strong> reliés par une interconnexion SXM5 et ayant <strong>80 Go</strong> de mémoire par GPU. Par défaut, le temps d&#039;exécution est de 10 minutes et il ne peut dépasser 100 heures (soit <code>--time=HH:MM:SS</code> ≤ 100:00:00 c.f. les <a href="#pour_la_partition_h100" title="web:jean-zay:gpu:jean-zay-gpu-exec_partition_slurm ↵" class="wikilink1">QoS pour H100</a> ci-dessous). Pour utiliser cette partition, vous devez spécifier la directive SLURM <strong><code>#SBATCH -C h100</code></strong> dans vos scripts.<br/>
+<strong>Attention</strong> : ces nœuds ayant une architecture matérielle spécifique, il est nécessaire de <strong>charger le module <code>arch/h100</code> (<code>module load arch/h100</code>) en premier</strong> pour avoir accès aux <a href="/jean-zay/cpu/jean-zay-cpu-doc_module.html#modules_compatibles_avec_la_partition_gpu_p6" class="wikilink1" title="web:jean-zay:cpu:jean-zay-cpu-doc_module">modules compatibles avec cette partition</a> <strong>et de recompiler vos codes</strong>.
+</p>
+
+</div>
+
+<h3 class="sectionedit7" id="recapitulatif_partitions">Récapitulatif partitions</h3>
+<div class="level3">
+
+<p>
+<center>
+</p>
+<div class="table sectionedit8"><table class="inline">
+	<tr class="row0">
+		<td class="col0 centeralign" colspan="3">  <strong>Tableau récapitulatif des accès aux partitions de calcul GPU </strong>  </td>
+	</tr>
+	<tr class="row1">
+		<th class="col0 centeralign" colspan="2">  Type de nœud souhaité  </th><th class="col2 centeralign">  Option Slurm correspondante  </th>
+	</tr>
+	<tr class="row2">
+		<td class="col0 centeralign">  CPU  </td><td class="col1 centeralign">  GPU  </td><td class="col2"> </td>
+	</tr>
+	<tr class="row3">
+		<td class="col0" colspan="3"> </td>
+	</tr>
+	<tr class="row4">
+		<td class="col0"> 40 CPU + RAM 160 Go utiles </td><td class="col1"> 4 GPU V100 + RAM 16 ou 32 Go </td><td class="col2"> par défaut (sans option) </td>
+	</tr>
+	<tr class="row5">
+		<td class="col0"> 40 CPU + RAM 160 Go utiles </td><td class="col1"> 4 GPU V100 + RAM 16 Go </td><td class="col2"> <code>-C v100-16g</code> </td>
+	</tr>
+	<tr class="row6">
+		<td class="col0"> 40 CPU + RAM 160 Go utiles </td><td class="col1"> 4 GPU V100 + RAM 32 Go </td><td class="col2"> <code>-C v100-32g</code> </td>
+	</tr>
+	<tr class="row7">
+		<td class="col0" colspan="3"> </td>
+	</tr>
+	<tr class="row8">
+		<td class="col0"> 24 CPU + RAM 360 ou 720 Go utiles </td><td class="col1"> 8 GPU V100 + RAM 32 Go </td><td class="col2"> <code>--partition=gpu_p2</code> </td>
+	</tr>
+	<tr class="row9">
+		<td class="col0"> 24 CPU + RAM 360 Go utiles </td><td class="col1"> 8 GPU V100 + RAM 32 Go </td><td class="col2"> <code>--partition=gpu_p2s</code> </td>
+	</tr>
+	<tr class="row10">
+		<td class="col0"> 24 CPU + RAM 720 Go utiles </td><td class="col1"> 8 GPU V100 + RAM 32 Go </td><td class="col2"> <code>--partition=gpu_p2l</code> </td>
+	</tr>
+	<tr class="row11">
+		<td class="col0" colspan="3"> </td>
+	</tr>
+	<tr class="row12">
+		<td class="col0"> 64 CPU + RAM 468 Go utiles </td><td class="col1"> 8 GPU A100 + RAM 80 Go </td><td class="col2"> <code>-C a100</code> </td>
+	</tr>
+	<tr class="row13">
+		<td class="col0" colspan="3"> </td>
+	</tr>
+	<tr class="row14">
+		<td class="col0"> 96 CPU + RAM 468 Go utiles </td><td class="col1"> 4 GPU H100 + RAM 80 Go </td><td class="col2"> <code>-C h100</code> </td>
+	</tr>
+</table></div>
+
+<p>
+</center>
+</p>
+
+</div>
+
+<h3 class="sectionedit9" id="autres_partitions">Autres partitions</h3>
+<div class="level3">
+
+<p>
+D&#039;autres partitions sont disponibles, pour vous permettre de réaliser des compilations, des transferts de fichiers et du pré/post-traitement de données :
+</p>
+<ul>
+<li class="level1"><div class="li"> La partition <strong><a href="/jean-zay/cpu/jean-zay-cpu-hw.html#prepost" class="wikilink1" title="web:jean-zay:cpu:jean-zay-cpu-hw">prepost</a></strong> permet de lancer un travail sur l&#039;un des nœuds pré/post-traitement de Jean Zay <code>jean-zay-pp</code>, sur lesquels les calculs ne sont pas déduits de votre allocation. Par défaut, le temps d&#039;exécution est de 2 heures et il ne peut dépasser 20 heures (soit <code>--time=HH:MM:SS</code> ≤ 20:00:00, c.f ci-dessous).</div>
+</li>
+<li class="level1"><div class="li"> La partition <strong><a href="/jean-zay/cpu/jean-zay-cpu-hw.html#visu" class="wikilink1" title="web:jean-zay:cpu:jean-zay-cpu-hw">visu</a></strong> permet de lancer un travail sur l&#039;un des nœuds de visualisation de Jean Zay <code>jean-zay-visu</code>, sur lesquels les heures de calcul ne sont pas déduites de votre allocation. Par défaut, le temps d&#039;exécution est de 10 minutes et il ne peut dépasser 4 heures (soit <code>--time=HH:MM:SS</code> ≤ 4:00:00 c.f. ci-dessous).</div>
+</li>
+<li class="level1"><div class="li"> La partition <strong><a href="/jean-zay/cpu/jean-zay-cpu-hw.html#archive" class="wikilink1" title="web:jean-zay:cpu:jean-zay-cpu-hw">archive</a></strong> est dédiée aux commandes permettant de gérer les données (copies ou déplacements de fichiers, création d&#039;archives) : les heures de calcul ne sont pas déduites de votre allocation. Par défaut, le temps d&#039;exécution est de 2 heures et il ne peut dépasser 20 heures (soit <code>--time=HH:MM:SS</code> ≤ 20:00:00 c.f. ci-dessous).</div>
+</li>
+<li class="level1"><div class="li"> La partition <strong><a href="/jean-zay/cpu/jean-zay-cpu-hw.html#compil" class="wikilink1" title="web:jean-zay:cpu:jean-zay-cpu-hw">compil</a></strong> est dédiée aux compilations des codes et bibliothèques qui ne peuvent se faire sur la frontale car elles requièrent trop de temps cpu : les heures de calcul ne sont pas déduites de votre allocation. Par défaut, le temps d&#039;exécution est de 2 heures et il ne peut dépasser 20 heures (soit <code>--time=HH:MM:SS</code> ≤ 20:00:00 c.f. ci-dessous).</div>
+</li>
+<li class="level1"><div class="li"> La partition <strong><a href="/jean-zay/cpu/jean-zay-cpu-hw.html#compil_h100" class="wikilink1" title="web:jean-zay:cpu:jean-zay-cpu-hw">compil_h100</a></strong> est dédiée aux compilations de codes et bibliothèques <strong>qui s&#039;​exécuteront sur la partition Eviden H100 (gpu_p6)</strong>. Elle contient un nœud équipé d&#039;un processeur Intel identique à ceux de la partition Eviden H100. Elle a les mêmes caractéristiques d&#039;​accès que la partition <code>​compil</code>​. ​</div>
+</li>
+</ul>
+
+</div>
+
+<h3 class="sectionedit10" id="faites_attention">Faites attention</h3>
+<div class="level3">
+
+<p>
+<strong>Attention</strong> aux limites de temps par défaut des partitions, qui sont délibérément basses. Pour des exécutions plus longues, vous <em class="u">devez spécifier une limite de temps d&#039;exécution</em>, qui doit rester inférieure au maximum autorisé pour la partition et la <em>Qos</em> utilisées. Vous devez alors utiliser :
+</p>
+<ul>
+<li class="level1"><div class="li"> soit la directive Slurm <code>#SBATCH --time=HH:MM:SS</code> dans votre <em>job</em>,</div>
+</li>
+<li class="level1"><div class="li"> soit l&#039;option <code>--time=HH:MM:SS</code> des commandes <code>sbatch</code>, <code>salloc</code> ou <code>srun</code>.</div>
+</li>
+</ul>
+
+<p>
+La partition par défaut n&#039;a pas besoin d&#039;être spécifiée pour être utilisée par les travaux demandant des GPU. Par contre, toutes les autres doivent être spécifiées explicitement pour être utilisées. Par exemple, pour la partition <strong>prepost</strong>, vous pouvez utiliser :
+</p>
+<ul>
+<li class="level1"><div class="li"> soit la directive Slurm <code>#SBATCH --partition=prepost</code> dans votre <em>job</em>,</div>
+</li>
+<li class="level1"><div class="li"> soit l&#039;option <code>--partition=prepost</code> des commandes <code>sbatch</code>, <code>salloc</code> ou <code>srun</code>.</div>
+</li>
+</ul>
+
+<p>
+<strong>Attention</strong> : <strong>tout travail demandant plus d&#039;un nœud tourne en mode exclusif</strong>. Les nœuds ne sont alors pas partagés mais cela implique que les heures facturées sont calculées sur la base de la totalité des nœuds réquisitionnés, <em class="u">y compris ceux qui ne sont que partiellement exploités</em>. <br/>
+
+Par exemple, la réservation de 41 cœurs CPU (soit 1 nœud + 1 cœur) sur la partition <strong>cpu_p1</strong> entraîne la facturation de 80 cœurs CPU (soit 2 nœuds). De manière analogue sur la partition GPU par défaut, la réservation de 5 GPU (soit 1 nœud <strong>quadri-GPU</strong> + 1 GPU) entraîne la facturation de 8 GPU (soit 2 nœuds <strong>quadri-GPU</strong>). Par contre, la totalité de la mémoire des nœuds réservés est disponible dans les deux cas (de l&#039;ordre de 160 Go utiles par nœud).
+</p>
+
+</div>
+
+<h2 class="sectionedit11" id="les_qos_disponibles">Les QoS disponibles</h2>
+<div class="level2">
+
+<p>
+Pour chaque <em>job</em> soumis sur une partition de calcul (donc autre que <strong>archive</strong>, <strong>compil</strong>, <strong>prepost</strong> et <strong>visu</strong>), vous pouvez spécifier une <em>QoS</em> (<em>Quality of Service</em>) qui va déterminer les limites et la priorité de votre <em>job</em>.
+</p>
+
+<p>
+Pour spécifier une <em>QoS</em> différente de celle par défaut, vous pouvez au choix :
+</p>
+<ul>
+<li class="level1"><div class="li"> utiliser la directive Slurm <code>#SBATCH --qos=&lt;qos_choisie&gt;</code> dans votre <em>job</em> par exemple,</div>
+</li>
+<li class="level1"><div class="li"> ou spécifier l&#039;option <code>--qos=&lt;qos_choisie&gt;</code> aux commandes <code>sbatch</code>, <code>salloc</code> ou <code>srun</code></div>
+</li>
+</ul>
+
+<p>
+en remplaçant <code>&lt;qos_choisie&gt;</code> par le nom de la <em>QoS</em> désirée.
+</p>
+
+<p>
+Notez que les noms des <em>Qos</em> diffèrent suivant les partitions utilisées.
+</p>
+
+</div>
+
+<h3 class="sectionedit12" id="pour_la_partition_v100">Pour la partition V100</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> <em>QoS</em> <strong>par défaut</strong> pour tous les travaux GPU V100 : <strong>qos_gpu-t3</strong></div>
+<ul>
+<li class="level2"><div class="li"> durée max : 20h00 de temps <em>Elapsed</em>,</div>
+</li>
+<li class="level2"><div class="li"> 512 GPU maximum par travail,</div>
+</li>
+<li class="level2"><div class="li"> 512 GPU maximum par utilisateur (tous projets confondus),</div>
+</li>
+<li class="level2"><div class="li"> 512 GPU maximum par projet (tous utilisateurs confondus).</div>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> <em>QoS</em> pour des exécutions plus longues qui doit être spécifiée pour être utilisée (c.f. ci-dessus) : <strong>qos_gpu-t4</strong></div>
+<ul>
+<li class="level2"><div class="li"> durée max : 100h00 de temps <em>Elapsed</em>,</div>
+</li>
+<li class="level2"><div class="li"> 16 GPU maximum par travail,</div>
+</li>
+<li class="level2"><div class="li"> 96 GPU maximum par utilisateur (tous projets confondus),</div>
+</li>
+<li class="level2"><div class="li"> 96 GPU maximum par projet (tous utilisateurs confondus),</div>
+</li>
+<li class="level2"><div class="li"> 256 GPU maximum pour l&#039;ensemble des travaux demandant cette QoS.</div>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> <em>QoS</em> réservée uniquement à des exécutions brèves effectuées dans le cadre de développement des codes ou de tests d&#039;exécutions et qui doit être spécifiée pour être utilisée (c.f. ci-dessus) : <strong>qos_gpu-dev</strong></div>
+<ul>
+<li class="level2"><div class="li"> un maximum de 10 travaux (<em>running</em> ou <em>pending</em>) simultanément par utilisateur,</div>
+</li>
+<li class="level2"><div class="li"> durée max : 2h00 de temps <em>Elapsed</em>,</div>
+</li>
+<li class="level2"><div class="li"> 32 GPU maximum par travail,</div>
+</li>
+<li class="level2"><div class="li"> 32 GPU maximum par utilisateur (tous projets confondus),</div>
+</li>
+<li class="level2"><div class="li"> 32 GPU maximum par projet (tous utilisateurs confondus),</div>
+</li>
+<li class="level2"><div class="li"> 512 GPU maximum pour l&#039;ensemble des travaux demandant cette QoS.</div>
+</li>
+</ul>
+</li>
+</ul>
+
+<p>
+<center>
+</p>
+<div class="table sectionedit13"><table class="inline">
+	<tr class="row0">
+		<td class="col0 centeralign" colspan="6">                            <strong>Tableau récapitulatif des limites sur les QoS GPU V100</strong>                           </td>
+	</tr>
+	<tr class="row1">
+		<th class="col0 centeralign" rowspan="2">     QoS              </th><th class="col1" rowspan="2"> Limite en temps </th><th class="col2 centeralign" colspan="4">         Limite en ressource             </th>
+	</tr>
+	<tr class="row2">
+		<th class="col0 centeralign">   par job  </th><th class="col1"> par utilisateur (tous<br/>
+projets confondus) </th><th class="col2"> par projet (tous<br/>
+utilisateurs confondus) </th><th class="col3 centeralign">   par QoS  </th>
+	</tr>
+	<tr class="row3">
+		<td class="col0"> qos_gpu-t3 (défaut) </td><td class="col1 leftalign"> 20h            </td><td class="col2 leftalign"> 512 GPU   </td><td class="col3 leftalign"> 512 GPU        </td><td class="col4 leftalign"> 512 GPU        </td><td class="col5 leftalign">             </td>
+	</tr>
+	<tr class="row4">
+		<td class="col0 leftalign"> qos_gpu-t4          </td><td class="col1 leftalign"> 100h           </td><td class="col2 leftalign"> 16 GPU    </td><td class="col3 leftalign"> 96 GPU         </td><td class="col4 leftalign"> 96 GPU         </td><td class="col5 leftalign"> 256 GPU    </td>
+	</tr>
+	<tr class="row5">
+		<td class="col0 leftalign"> qos_gpu-dev         </td><td class="col1 leftalign"> 2h             </td><td class="col2 leftalign"> 32 GPU   </td><td class="col3 leftalign"> 32 GPU<br/>
+10 travaux maximum<br/>
+(<em>running</em> ou <em>pending</em>)<br/>
+simultanément         </td><td class="col4 leftalign"> 32 GPU         </td><td class="col5 leftalign"> 512 GPU    </td>
+	</tr>
+</table></div>
+
+<p>
+</center>
+</p>
+
+</div>
+
+<h3 class="sectionedit14" id="pour_la_partition_a100">Pour la partition A100</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> <em>QoS</em> <strong>par défaut</strong> pour tous les travaux GPU A100 : <strong>qos_gpu_a100-t3</strong></div>
+<ul>
+<li class="level2"><div class="li"> durée max : 20h00 de temps <em>Elapsed</em>,</div>
+</li>
+<li class="level2"><div class="li"> 128 GPU maximum par travail,</div>
+</li>
+<li class="level2"><div class="li"> 256 GPU maximum par utilisateur (tous projets confondus),</div>
+</li>
+<li class="level2"><div class="li"> 256 GPU maximum par projet (tous utilisateurs confondus).</div>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> <em>QoS</em> réservée uniquement à des exécutions brèves effectuées dans le cadre de développement des codes ou de tests d&#039;exécutions et qui doit être spécifiée pour être utilisée (c.f. ci-dessus) : <strong>qos_gpu_a100-dev</strong></div>
+<ul>
+<li class="level2"><div class="li"> un maximum de 10 travaux (<em>running</em> ou <em>pending</em>) simultanément par utilisateur,</div>
+</li>
+<li class="level2"><div class="li"> durée max : 2h00 de temps <em>Elapsed</em>,</div>
+</li>
+<li class="level2"><div class="li"> 32 GPU maximum par travail,</div>
+</li>
+<li class="level2"><div class="li"> 32 GPU maximum par utilisateur (tous projets confondus),</div>
+</li>
+<li class="level2"><div class="li"> 32 GPU maximum par projet (tous utilisateurs confondus),</div>
+</li>
+<li class="level2"><div class="li"> 128 GPU maximum pour l&#039;ensemble des travaux demandant cette QoS.</div>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> <strong>Attention</strong> : la partition A100 ne dispose pas d&#039;une <em>QoS</em> permettant l&#039;exécution de travaux de plus de 20h en raison du nombre limité de nœuds A100 disponibles.</div>
+</li>
+</ul>
+
+<p>
+<center>
+</p>
+<div class="table sectionedit15"><table class="inline">
+	<tr class="row0">
+		<td class="col0 centeralign" colspan="6">                            <strong>Tableau récapitulatif des limites sur les QoS GPU A100</strong>                           </td>
+	</tr>
+	<tr class="row1">
+		<th class="col0 centeralign" rowspan="2">     QoS              </th><th class="col1" rowspan="2"> Limite en temps </th><th class="col2 centeralign" colspan="4">         Limite en ressource             </th>
+	</tr>
+	<tr class="row2">
+		<th class="col0 centeralign">   par job  </th><th class="col1"> par utilisateur (tous<br/>
+projets confondus) </th><th class="col2"> par projet (tous<br/>
+utilisateurs confondus) </th><th class="col3 centeralign">   par QoS  </th>
+	</tr>
+	<tr class="row3">
+		<td class="col0"> qos_gpu_a100-t3 (défaut) </td><td class="col1 leftalign"> 20h            </td><td class="col2 leftalign"> 128 GPU   </td><td class="col3 leftalign"> 256 GPU        </td><td class="col4 leftalign"> 256 GPU        </td><td class="col5 leftalign">             </td>
+	</tr>
+	<tr class="row4">
+		<td class="col0 leftalign"> qos_gpu_a100-dev          </td><td class="col1 leftalign"> 2h             </td><td class="col2 leftalign"> 32 GPU   </td><td class="col3 leftalign"> 32 GPU<br/>
+10 travaux maximum<br/>
+(<em>running</em> ou <em>pending</em>)<br/>
+simultanément         </td><td class="col4 leftalign"> 32 GPU         </td><td class="col5 leftalign"> 128 GPU    </td>
+	</tr>
+</table></div>
+
+<p>
+</center>
+</p>
+
+</div>
+
+<h3 class="sectionedit16" id="pour_la_partition_h100">Pour la partition H100</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> <em>QoS</em> <strong>par défaut</strong> pour tous les travaux GPU H100 : <strong>qos_gpu_h100-t3</strong></div>
+<ul>
+<li class="level2"><div class="li"> durée max : 20h00 de temps <em>Elapsed</em>,</div>
+</li>
+<li class="level2"><div class="li"> 512 GPU maximum par travail,</div>
+</li>
+<li class="level2"><div class="li"> 512 GPU maximum par utilisateur (tous projets confondus),</div>
+</li>
+<li class="level2"><div class="li"> 512 GPU maximum par projet (tous utilisateurs confondus).</div>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> <em>QoS</em> pour des exécutions plus longues qui doit être spécifiée pour être utilisée (c.f. ci-dessus) : <strong>qos_gpu_h100-t4</strong></div>
+<ul>
+<li class="level2"><div class="li"> durée max : 100h00 de temps <em>Elapsed</em>,</div>
+</li>
+<li class="level2"><div class="li"> 16 GPU maximum par travail,</div>
+</li>
+<li class="level2"><div class="li"> 64 GPU maximum par utilisateur (tous projets confondus),</div>
+</li>
+<li class="level2"><div class="li"> 64 GPU maximum par projet (tous utilisateurs confondus),</div>
+</li>
+<li class="level2"><div class="li"> 192 GPU maximum pour l&#039;ensemble des travaux demandant cette QoS.</div>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> <em>QoS</em> réservée uniquement à des exécutions brèves effectuées dans le cadre de développement des codes ou de tests d&#039;exécutions et qui doit être spécifiée pour être utilisée (c.f. ci-dessus) : <strong>qos_gpu_h100-dev</strong></div>
+<ul>
+<li class="level2"><div class="li"> un maximum de 10 travaux (<em>running</em> ou <em>pending</em>) simultanément par utilisateur,</div>
+</li>
+<li class="level2"><div class="li"> durée max : 2h00 de temps <em>Elapsed</em>,</div>
+</li>
+<li class="level2"><div class="li"> 32 GPU maximum par travail,</div>
+</li>
+<li class="level2"><div class="li"> 32 GPU maximum par utilisateur (tous projets confondus),</div>
+</li>
+<li class="level2"><div class="li"> 32 GPU maximum par projet (tous utilisateurs confondus),</div>
+</li>
+<li class="level2"><div class="li"> 384 GPU maximum pour l&#039;ensemble des travaux demandant cette QoS.</div>
+</li>
+</ul>
+</li>
+</ul>
+
+<p>
+<center>
+</p>
+<div class="table sectionedit17"><table class="inline">
+	<tr class="row0">
+		<td class="col0 centeralign" colspan="6">                            <strong>Tableau récapitulatif des limites sur les QoS GPU H100</strong>                           </td>
+	</tr>
+	<tr class="row1">
+		<th class="col0 centeralign" rowspan="2">     QoS              </th><th class="col1" rowspan="2"> Limite en temps </th><th class="col2 centeralign" colspan="4">         Limite en ressource             </th>
+	</tr>
+	<tr class="row2">
+		<th class="col0 centeralign">   par job  </th><th class="col1"> par utilisateur (tous<br/>
+projets confondus) </th><th class="col2"> par projet (tous<br/>
+utilisateurs confondus) </th><th class="col3 centeralign">   par QoS  </th>
+	</tr>
+	<tr class="row3">
+		<td class="col0"> qos_gpu_h100-t3 (défaut) </td><td class="col1 leftalign"> 20h            </td><td class="col2 leftalign"> 512 GPU   </td><td class="col3 leftalign"> 512 GPU        </td><td class="col4 leftalign"> 512 GPU        </td><td class="col5 leftalign">             </td>
+	</tr>
+	<tr class="row4">
+		<td class="col0 leftalign"> qos_gpu_h100-t4          </td><td class="col1 leftalign"> 100h           </td><td class="col2 leftalign"> 16 GPU    </td><td class="col3 leftalign"> 64 GPU         </td><td class="col4 leftalign"> 64 GPU         </td><td class="col5 leftalign"> 192 GPU    </td>
+	</tr>
+	<tr class="row5">
+		<td class="col0 leftalign"> qos_gpu_h100-dev          </td><td class="col1 leftalign"> 2h             </td><td class="col2 leftalign"> 32 GPU   </td><td class="col3 leftalign"> 32 GPU<br/>
+10 travaux maximum<br/>
+(<em>running</em> ou <em>pending</em>)<br/>
+simultanément         </td><td class="col4 leftalign"> 32 GPU         </td><td class="col5 leftalign"> 384 GPU    </td>
+	</tr>
+</table></div>
+
+<p>
+</center>
+</p>
+
+</div>
+
+                    <!-- wikipage stop -->
+<!-- InstanceEndEditable -->	
+</div> <!-- dokuidris -->
+<!-- fin du test html -->
+				
+				
+			
+		<div class="clearer">&nbsp;</div>
+	
+		</div><!-- fin margeDoc -->
+	</div><!-- fin document -->
+	
+	
+	
+		
+		</div><!-- fin div .mainContent -->
+		
+		<div class="clearer">&nbsp;</div>
+		
+		</div><!-- fin div .main -->
+		</div><!-- fin div .mainWrapper -->
+		
+		
+<!-- Footer -->		
+				<div id="footerWrapper" ><div id="footer" >
+		<div id="footerContent">
+			<span class="maj">
+
+
+Dernière mise à jour : 
+27/08/2025
+         		</span>
+			<hr class="accessibilite"/><!-- #BeginLibraryItem "/Library/LiensBasPage.lbi" --><ul class="autresLiens">
+				<li><a href="http://www.cnrs.fr/fr" target="ext">CNRS.fr</a></li>
+			        <li><a href="/extranet.html">Extranet</a></li>
+                                <li><a href="/faqs/index.html">FAQ</a></li>
+				<li><a href="/archives.html">Archives</a></li>
+				<li><a href="/info/nous-ecrire.html">Contacts</a></li>
+				<li><a href="/info/contacts/alleridris.html">Plan d'accès</a></li>
+				<!--<li><a href="/">Crédits</a></li>-->
+				<li><a href="/info/infos-legales.html">Mentions légales</a></li>
+			</ul><!-- #EndLibraryItem --><div class="clearer">&nbsp;</div>
+		</div><!-- fin div #footerContent -->
+			<div class="clearer">&nbsp;</div>
+		</div><!-- fin div #footer -->
+		</div><!-- fin div #footerWrapper -->
+			
+		<div class="clearer">&nbsp;</div>
+		
+	</div><!-- fin div .pageContent -->
+	</div><!-- fin div .page -->
+	</div><!-- fin div .pageWrapper -->
+
+</div><!-- fin div .bodyWrapper -->
+</body>
+<!-- InstanceEnd --></html>
+

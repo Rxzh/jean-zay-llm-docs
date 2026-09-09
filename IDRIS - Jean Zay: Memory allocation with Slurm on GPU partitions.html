@@ -1,0 +1,482 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+        "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="fr"><!-- InstanceBegin template="/Templates/nvllePageSeconde.dwt" codeOutsideHTMLIsLocked="false" -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<meta name="author" content="CNRS" />
+<meta name="keywords" content="" />
+<meta name="description" content="" />
+<!-- InstanceBeginEditable name="doctitle" -->
+
+    <title>IDRIS - Jean Zay: Memory allocation with Slurm on GPU partitions </title>
+<!-- InstanceEndEditable -->
+<link rel="shortcut icon" type="image/x-icon" href="/z-tools/newune/themes/CNRSTheme/images/favicon.ico" />
+<link rel="apple-touch-icon" href="/z-tools/newune/themes/CNRSTheme/images/apple-touch-icon.png"/>
+<link rel="stylesheet" href="/z-tools/newune/core/blankCore/css/blank.css" type="text/css" media="all" />
+<link rel="stylesheet" href="/z-tools/newune/themes/CNRSTheme/css/main.css" type="text/css" media="screen" />
+<link rel="stylesheet" href="/z-tools/newune/themes/CNRSTheme/css/print.css" type="text/css" media="print" />
+<!-- InstanceParam name="ie5" type="URL" value="../../fr/z-tools/newune/themes/CNRSTheme/css/debug-ie5.css" -->
+<!-- InstanceParam name="ie6" type="URL" value="../../fr/z-tools/newune/themes/CNRSTheme/css/debug-ie6.css" -->
+<!-- InstanceParam name="ie7" type="URL" value="../../fr/z-tools/newune/themes/CNRSTheme/css/debug-ie7.css" -->
+<!-- InstanceParam name="ie8" type="URL" value="../../fr/z-tools/newune/themes/CNRSTheme/css/debug-ie8.css" -->
+<!-- InstanceParam name="ie9" type="URL" value="../../fr/z-tools/newune/themes/CNRSTheme/css/debug-ie9.css" -->
+<!--[if IE 5]> <link rel="stylesheet" type="text/css" media="screen" href="../../fr/z-tools/newune/themes/CNRSTheme/css/debug-ie5.css"/> <![endif]-->
+<!--[if IE 6]> <link rel="stylesheet" type="text/css" media="screen" href="../../fr/z-tools/newune/themes/CNRSTheme/css/debug-ie6.css"/> <![endif]-->
+<!--[if IE 7]> <link rel="stylesheet" type="text/css" media="screen" href="../../fr/z-tools/newune/themes/CNRSTheme/css/debug-ie7.css"/> <![endif]-->
+<!--[if IE 8]> <link rel="stylesheet" type="text/css" media="screen" href="../../fr/z-tools/newune/themes/CNRSTheme/css/debug-ie8.css"/> <![endif]-->
+<!--[if IE 9]> <link rel="stylesheet" type="text/css" media="screen" href="../../fr/z-tools/newune/themes/CNRSTheme/css/debug-ie9.css"/> <![endif]-->
+<script type="text/javascript" src="/z-tools/newune/helpers/jquery-ui-1.8.13.custom/js/jquery-1.5.1.min.js"></script>
+<script type="text/javascript" src="/z-tools/newune/helpers/jquery-ui-1.8.13.custom/js/jquery-ui-1.8.13.custom.min.js"></script>
+<script type="text/javascript" src="/z-tools/newune/themes/CNRSTheme/scripts/scripts.js"></script>
+<script type="text/javascript" src="/z-tools/newune/themes/CNRSTheme/scripts/outils.js"></script>
+<!-- InstanceBeginEditable name="head" --><!-- InstanceEndEditable -->
+<!-- InstanceParam name="MENU" type="number" value="1" -->
+<!-- InstanceParam name="EN1CLIC" type="boolean" value="true" -->
+<!-- InstanceParam name="ADECOUVRIR" type="boolean" value="true" -->
+</head> 
+
+
+
+<!-- InstanceBeginEditable name="body" --><body class="r1011" class="pageweb" ><!-- InstanceEndEditable -->
+<div class="bodyWrapper" >
+
+	<div class="pageWrapper" >
+	<div id="page" class="page grid" >
+	<div class="pageContent">
+
+<!-- Header -->
+
+
+	
+		<div id="headerWrapper" ><!-- #BeginLibraryItem "/Library/HautPage.lbi" --><div id="header" >
+		<div id="headerContent" class="content">
+
+<!-- le logo cnrs -->	
+			
+            <h2><a id="top" class="logo"><img src="/z-tools/newune/themes/CNRSTheme/images/logocnrs2024.png" alt="cnrs, depasser les frontieres" width="214" height="150" /></a></h2>
+		 
+		
+<!-- la toolbar --><!-- #BeginLibraryItem "/Library/BarreOutilsHautPage.lbi" --><div class="toolbar">
+			<div class="blockContent">
+			 
+				<ul class="miniTools"> 
+					<li class="smaller"><a id="smaller" href="#smaller" title="smaller"><span class="accessibility">smaller</span></a></li>
+					<li class="bigger"><a id="bigger" href="#bigger" title="bigger"><span class="accessibility">bigger</span></a></li>
+					<li class="print"><a href="javascript:window.print();" title="print"><span class="accessibility">print</span></a></li>
+				</ul>
+
+
+
+
+
+
+
+
+
+
+				<ul class="shortCuts">
+					<li><a href="/eng/">Home</a> | </li>
+					<li><a href="/jean-zay/gpu/jean-zay-gpu-exec_alloc-mem.html">French</a> | </li>
+					<li><a href="/static/w3/search.html">Search</a> | </li>
+					<!-- <li><a href="#plan">Map</a></li> -->
+				</ul>
+				
+			
+			</div>
+			</div><!-- #EndLibraryItem --><!-- fin de toolbar -->
+                        <div class="toolbar2"></div>
+
+		<!-- la navigation --><div id="navigationPage" class="navigation">
+		  <h2 class="soustitre">
+		    Institute for Development and Resources in Intensive Scientific Computing
+		  </h2>
+		  <h2 class="accessibility">Navigation du site</h2>
+		  <!-- menu cnrs -->
+		  </li><div id="menu-1" class="menu">
+		    <h3><!-- #BeginLibraryItem "/Library/TitreMenu1.lbi" -->
+		      <a href="javascript:void(0);">IDRIS</a><!-- #EndLibraryItem --></h3>
+		    
+		    <ul id="menu-1-1" class="deroulant"><!-- #BeginLibraryItem "/Library/Menu1.lbi" -->
+		      <li class="r101"><a href="/eng/info/missions-eng.html">Overview</a></li>
+		      <li class="r102"><a href="/eng/info/personnel/index.html">Staff</a></li>
+		      <li class="r104"><a href="/eng/jean-zay/cpu/jean-zay-cpu-hw-eng.html">Supercomputers</a></li>
+		      <li class="r105"><a href="/eng/formations/formations-eng.html">Training courses</a></li>
+		      <li class="r107"><a href="/eng/info/nous-ecrire-eng.html">Contact us</a></li> 
+		      <li class="r108"><a href="/eng/info/contacts/alleridris-eng.html">Location Map</a></li>
+		      <!-- #EndLibraryItem --></ul>
+		    </div>
+		  <!-- menu recherche -->
+		  <div id="menu-2" class="menu">
+		    <h3><!-- #BeginLibraryItem "/Library/TitreMenu2.lbi" --><a href="javascript:void(0);">Resource Management</a><!-- #EndLibraryItem --></h3>
+		    
+		    <ul id="menu-1-2" class="deroulant"><!-- #BeginLibraryItem "/Library/Menu2.lbi" -->
+   		      <li class="r200"><a href="/eng/info/gestion/gestion-eng.html">Scientific Management</a></li>
+		      <li class="r201"><a href="/eng/info/gestion/demandes-heures-eng.html">Requesting resource allocations</a></li>
+		      <li class="r202"><a href="/eng/info/gestion/gestion-des-comptes-eng.html">Account Management</a></li>
+                      <li class="r203"><a href="/eng/info/gestion/gestion-des-acces-a-l-idris-eng.html">Registration of user machines</a></li>
+ 
+		      <li class="r204"><a href="/eng/docs/formulaires-eng.html">Forms</a></li>
+		      <li class="r205"><a href="/eng/extranet-eng.html">Extranet</a></li>
+		    </ul>
+		    </div>
+		  <!-- menu travailler au cnrs -->
+		  <div id="menu-3" class="menu">
+		    <h3><!-- #BeginLibraryItem "/Library/TitreMenu3.lbi" -->
+		      <a href="javacript:void(0);">For Users</a><!-- #EndLibraryItem --></h3>
+		   
+		    <ul id="menu-1-3" class="deroulant"><!-- #BeginLibraryItem "/Library/Menu3.lbi" -->
+   		      <!-- <li class="r300"><a href="/status.html">System status</a></li> -->
+        	      <!-- <li class="r306"><a href="/flash-info.html">Newsletter</a></li> -->
+        	      <li class="r307"><a href="/eng/su/debutant-eng.html">Getting started</a></li> 
+                  <li class="r306"><a href="/eng/status.html">Machine availability</a></li>
+		      <li class="r308"><a href="/eng/jean-zay/">Jean Zay</a></li>
+        	      <li class="r305"><a href="/eng/simulato/index.html">Atomistic simulation</a></li> 
+        	      <li class="r306"><a href="/eng/ia/index.html">Artificial intelligence</a></li> 
+        	      <li class="r308"><a href="/eng/faqs/">FAQ</a></li>
+        	      <li class="r309"><a href="/eng/su/assist-eng.html">User support</a></li>
+				  <li class="r306"><a href="/flash-info.html">Flash Info</a></li>
+        	      <li class="r310"><a href="/eng/support_avance-eng.html">Advanced support</a></li>
+        	      <li class="r311"><a href="/eng/cu-eng.html">Users Committee</a></li> 
+              <!-- #EndLibraryItem --></ul>
+		    </div>
+		  <!-- menu espace actualités -->
+		  <div id="menu-4" class="menu">
+		    <h3><!-- #BeginLibraryItem "/Library/TitreMenu4.lbi" -->
+                        <a href="javascript:void(0);">News</a><!-- #EndLibraryItem --></h3>
+		     <ul id="menu-1-4" class="deroulant"><!-- #BeginLibraryItem "/Library/Menu4.lbi" --> 
+		      <li class="r401"><a href="/eng/minerva-eng.html">Project Minerva</a></li> 
+		    <!--   <li class="r402"><a href=".html"></a></li> -->
+		    <!--   <li class="r403"><a href=".html"></a></li> <\!-- #EndLibraryItem -\-> -->
+		    <!--   <li class="r404"><a href=".html"></a></li> <\!-- #EndLibraryItem -\-> -->
+		    <!--   <li class="r405"><a href=".html"></a></li> <\!-- #EndLibraryItem -\-> -->
+		       <!-- #EndLibraryItem --></ul> 
+		    </div>
+		  </div><!-- fin de navigation -->
+			
+		
+			
+	
+		<div class="clearer"><hr /></div>
+			
+			
+		</div><!-- fin div #headerContent -->
+		</div><!-- #EndLibraryItem --><!-- fin div #header -->
+		</div><!-- fin div #headerWrapper -->
+		
+		
+<!-- Main -->		
+		
+		<div class="mainWrapper" >
+		<div id="main-ss-menu" class="main-ss-menu" >
+		<div class="mainContent">
+		
+
+		<!-- Bandeau illustration -->
+
+
+	<div class="banner bandeauIllustration">
+		<!-- InstanceBeginEditable name="visuel" --><img src="/z-tools/newune/content/images/seconde/2.jpg" alt="image" width="948" height="165" />
+<!-- InstanceEndEditable -->
+	</div><!-- fin bandeauIllustration -->
+	
+
+
+
+
+
+
+
+
+
+<!-- Le document -->	
+
+	<div id="document" class="block right document-ss-menu">
+	
+	
+	<!-- Fil d'Ariane -->	
+
+		<div class="filAriane">&nbsp;</div>
+		
+		<div class="margeDoc">
+
+		  <div class="clearer">&nbsp;</div>
+
+		<!-- test html -->			
+
+<div class="dokuidris">
+
+                                                            <!-- wikipage start -->
+
+
+<!-- cachefile /var/lib/dokuwiki/data/cache/8/8165e28fec50c4ede51c16e9b650824a.xhtml used -->
+<!-- TOC START -->
+<div id="dw__toc">
+<h3 class="toggle">Table des matières</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#jean_zaymemory_allocation_with_slurm_on_gpu_partitions">Jean Zay: Memory allocation with Slurm on GPU partitions</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#on_the_default_gpu_partition">On the default gpu partition</a></div></li>
+<li class="level2"><div class="li"><a href="#on_the_gpu_p2_partition">On the gpu_p2 partition</a></div></li>
+<li class="level2"><div class="li"><a href="#on_the_gpu_p5_partition">On the gpu_p5 partition</a></div></li>
+<li class="level2"><div class="li"><a href="#on_the_gpu_p6_partition">On the gpu_p6 partition</a></div></li>
+<li class="level2"><div class="li"><a href="#comments">Comments</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<p>
+ ,
+</p>
+
+<h1 class="sectionedit1" id="jean_zaymemory_allocation_with_slurm_on_gpu_partitions">Jean Zay: Memory allocation with Slurm on GPU partitions</h1>
+<div class="level1">
+
+<p>
+<strong>The Slurm options <code>--mem</code>, <code>--mem-per-cpu</code> and <code>--mem-per-gpu</code> are currently disabled on Jean Zay</strong> because they do not allow you to properly configure the memory allocation per node of your job. The memory allocation per node is automatically determined by the number of reserved <em class="u">CPUs</em> per node.
+</p>
+
+<p>
+To adjust the amount of memory per node allocated to your job, you must adjust the number of CPUs reserved per task/process (in addition to the number of tasks and/or GPUs) by specifying the following option in your batch scripts, or when using <code>salloc</code>  in interactive mode:
+</p>
+<pre class="code bashslurm"><span class="re3">--cpus-per-task</span>=...      <span class="co1"># --cpus-per-task=1 by default </span></pre>
+
+<p>
+<strong>Important:</strong> By default, <code>--cpus-per-task=1</code>. Therefore, if you do not modify this value as explained below, you will not be able to access all of the potentially accessible memory per reserved task/GPU. In particular, you risk quickly making memory overflows at the level of the processes running on the processors.
+</p>
+
+<p>
+The maximum value that can be specified in <code>--cpus-per-task=...</code> depends on the number of processes/tasks requested per node (<code>--ntasks-per-node=...</code>) and the profile of the nodes used (different total number of cores per node) which depends on the partition used. 
+</p>
+
+<p>
+Note that there can also be memory overflow at the level of the GPUs because they have individual memory whose size varies depending on the partition used.
+</p>
+
+</div>
+
+<h2 class="sectionedit2" id="on_the_default_gpu_partition">On the default gpu partition</h2>
+<div class="level2">
+
+<p>
+Each node of the default gpu partition offers 156 <abbr title="Gigabyte">GB</abbr> of usable memory and 40 CPU cores. The memory allocation is computed automatically on the basis of:
+</p>
+<ul>
+<li class="level1"><div class="li"> 156/40 = 3.9 <abbr title="Gigabyte">GB</abbr> per reserved CPU core if hyperthreading is <em class="u">deactivated</em> (Slurm option <code>--hint=nomultithread</code>).</div>
+</li>
+</ul>
+
+<p>
+Each compute node of the default gpu partition is composed of 4 GPUs and 40 CPU cores: You can therefore reserve 1/4 of the node memory per GPU by requesting 10 CPUs (i.e. 1/4 of 40 cores) per GPU:
+</p>
+<pre class="code bashslurm"><span class="re3">--cpus-per-task=10</span>     <span class="co1"># reserves 1/4 of the node memory per GPU (default gpu partition)</span></pre>
+
+<p>
+In this way, you have access to 3.9*10 = 39 <abbr title="Gigabyte">GB</abbr> of node memory per GPU if hyperthreading is deactivated (if not, half of that memory).
+</p>
+
+<p>
+Note: You can request more than 39 <abbr title="Gigabyte">GB</abbr> of memory per GPU if necessary (need for more memory per process). However, this will cause overcharging for the job (allocation by Slurm of additional GPU resources that will not be used). The GPU hours consumed by the job will then be calculated as if you reserved more GPUs but didn&#039;t use them and, therefore, without any benefit for the computation times (see comments at the bottom of the page).
+</p>
+
+</div>
+
+<h2 class="sectionedit3" id="on_the_gpu_p2_partition">On the gpu_p2 partition</h2>
+<div class="level2">
+
+<p>
+The <code><strong>gpu_p2</strong></code> partition is divided into two subpartitions:
+</p>
+<ul>
+<li class="level1"><div class="li"> The <code>gpu_p2s</code> subpartition with 360 <abbr title="Gigabyte">GB</abbr> usable memory per node</div>
+</li>
+<li class="level1"><div class="li"> The <code>gpu_p2l</code> subpartition with 720 <abbr title="Gigabyte">GB</abbr> usable memory per node</div>
+</li>
+</ul>
+
+<p>
+As each node of this partition contains 24 CPU cores, the memory allocation is automatically determined on the basis of:
+</p>
+<ul>
+<li class="level1"><div class="li"> 360/24 = 15 <abbr title="Gigabyte">GB</abbr> per reserved CPU core on the <code>gpu_p2s</code> partition if hyperthreading is <em class="u">deactivated</em> (Slurm option <code>--hint=nomultithread</code>)</div>
+</li>
+<li class="level1"><div class="li"> 720/24 = 30 <abbr title="Gigabyte">GB</abbr> per reserved CPU core on the <code>gpu_p2l</code> partition if hyperthreading is <em class="u">deactivated</em></div>
+</li>
+</ul>
+
+<p>
+Each compute node of the <code>gpu_p2</code> partition contains 8 GPUs and 24 CPU cores: You can reserve 1/8 of the node memory per GPU by reserving 3 CPUs (i.e. 1/8 of 24 cores) per GPU:
+</p>
+<pre class="code bashslurm"><span class="re3">--cpus-per-task=3</span>    <span class="co1"># reserves 1/8 of the node memory per GPU (gpu_p2 partition)</span></pre>
+
+<p>
+In this way, you have access to:
+</p>
+<ul>
+<li class="level1"><div class="li"> 15*3 = 45 <abbr title="Gigabyte">GB</abbr> of node memory per GPU on the <code>gpu_p2s</code> partition</div>
+</li>
+<li class="level1"><div class="li"> 30*3 = 90 <abbr title="Gigabyte">GB</abbr> of node memory per GPU on the <code>gpu_p2l</code> partition</div>
+</li>
+</ul>
+
+<p>
+if hyperthreading is deactivated (if not, half of that memory).
+</p>
+
+<p>
+Note: You can request more than 45 <abbr title="Gigabyte">GB</abbr> (with <code>gpu_p2s</code>) or 90 <abbr title="Gigabyte">GB</abbr> (with <code>gpu_p2l</code>) of memory per GPU if necessary (need for more memory per process). However, this will cause overcharging of the job (allocation by Slurm of additional GPU resources which will not be used). The GPU hours consumed by the job will then be calculated as if you reserved more GPUs for the job but didn&#039;t use them and, therefore, without any benefit for the computation times (see comments at the bottom of the page).
+</p>
+
+<p>
+<!-- Partition décommissionnée le 23/01/2024  -->
+<!--
+===== On the gpu_p4 partition =====
+
+Each node of the ''**gpu_p4**'' partition offers 720 GB of usable memory and 48 CPU cores. The memory allocation is therefore computed automatically on the basis of:
+  * 720/48 = 15 GB per reserved CPU core if hyperthreading is __deactivated__ (Slurm option ''%%--hint=nomultithread%%'').
+
+Each compute node of the ''gpu_p4'' partition is composed of 8 GPUs and 48 CPU cores: You can therefore reserve 1/8 of the node memory per GPU by requiring 6 CPUs (i.e. 1/8 of 48 cores) per GPU:
+<code bashslurm>
+%%--cpus-per-task=6%%     # reserves 1/8 of the node memory per GPU (gpu_p4 partition)
+</code>
+In this way, you have access to 6*15 = 90 GB of node memory per GPU if hyperthreading is deactivated (if not, half of that memory).
+
+Note: You can request more than 90 GB of memory per GPU if necessary (need for more memory per process). However, this will generate overcharging for the job (allocation by Slurm of additional GPU resources that are not used). The GPU hours consumed by the job will then be calculated as if you reserved more GPUs for the job but didn't use them and, therefore, without any benefit for the computation times (see comments at the bottom of the page).
+-->
+</p>
+
+</div>
+
+<h2 class="sectionedit4" id="on_the_gpu_p5_partition">On the gpu_p5 partition</h2>
+<div class="level2">
+
+<p>
+Each node of the <code><strong>gpu_p5</strong></code> partition offers 468 <abbr title="Gigabyte">GB</abbr> of usable memory and 64 CPU cores. The memory allocation is therefore computed automatically on the basis of:
+</p>
+<ul>
+<li class="level1"><div class="li"> 468/64 = 7.3 <abbr title="Gigabyte">GB</abbr> per reserved CPU core if hyperthreading is <em class="u">deactivated</em> (Slurm option <code>--hint=nomultithread</code>).</div>
+</li>
+</ul>
+
+<p>
+Each compute node of the <code>gpu_p5</code> partition is composed of 8 GPUs and 64 CPU cores: You can therefore reserve 1/8 of the node memory per GPU by requiring 8 CPUs (i.e. 1/8 of 64 cores) per GPU:
+</p>
+<pre class="code bashslurm"><span class="re3">--cpus-per-task=8</span>     <span class="co1"># reserves 1/8 of the node memory per GPU (gpu_p5 partition)</span></pre>
+
+<p>
+In this way, you have access to 8*7.3 = 58 <abbr title="Gigabyte">GB</abbr> of node memory per GPU if hyperthreading is deactivated (if not, half of that memory).
+</p>
+
+<p>
+Note: You can request more than 58 <abbr title="Gigabyte">GB</abbr> of memory per GPU if necessary (need for more memory per process). However, this will cause overcharging for the job (allocation by Slurm of additional GPU resources which will not be used). The GPU hours consumed by the job will then be calculated as if you had reserved more GPUs but didn&#039;t use them and, therefore, without any benefit for the computation times (see comments at the bottom of the page).
+</p>
+
+</div>
+
+<h2 class="sectionedit5" id="on_the_gpu_p6_partition">On the gpu_p6 partition</h2>
+<div class="level2">
+
+<p>
+Each node of the <code><strong>gpu_p6</strong></code> partition offers 468 <abbr title="Gigabyte">GB</abbr> of usable memory and 96 CPU cores. The memory allocation is therefore computed automatically on the basis of:
+</p>
+<ul>
+<li class="level1"><div class="li"> 468/96 = 4.87 <abbr title="Gigabyte">GB</abbr> per reserved CPU core if hyperthreading is <em class="u">deactivated</em> (Slurm option <code>--hint=nomultithread</code>).</div>
+</li>
+</ul>
+
+<p>
+Each compute node of the <code>gpu_p6</code> partition is composed of 4 GPUs and 96 CPU cores: You can therefore reserve 1/4 of the node memory per GPU by requiring 24 CPUs (i.e. 1/4 of 96 cores) per GPU:
+</p>
+<pre class="code bashslurm"><span class="re3">--cpus-per-task=24</span>   <span class="co1"># reserves 1/4 of the node memory per GPU (gpu_p6 partition)</span></pre>
+
+<p>
+In this way, you have access to 24*4.87 = 117 <abbr title="Gigabyte">GB</abbr> of node memory per GPU if hyperthreading is deactivated (if not, half of that memory).
+</p>
+
+<p>
+Note: You can request more than 117 <abbr title="Gigabyte">GB</abbr> of memory per GPU if necessary (need for more memory per process). However, this will cause overcharging for the job (allocation by Slurm of additional GPU resources which will not be used). The GPU hours consumed by the job will then be calculated as if you had reserved more GPUs but didn&#039;t use them and, therefore, without any benefit for the computation times (see comments at the bottom of the page).
+</p>
+
+</div>
+
+<h2 class="sectionedit6" id="comments">Comments</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> You can reserve more memory per GPU by increasing the value of <code>--cpus-per-task</code> as long as it does not exceed the total amount of memory available on the node. <strong>Important:</strong> The computing hours are counted proportionately. For example, if you reserve 1 GPU on the default gpu partition with the options <code>--ntasks=1 --gres=gpu:1 --cpus-per-task=20</code>, the invoice will be equivalent to a job running on 2 GPUs because of the option <code>--cpus-per-task=20</code>.</div>
+</li>
+<li class="level1"><div class="li"> If you reserve a node in exclusive mode, you have access to the entire memory capacity of the node, regardless of the value of <code>--cpus-per-task</code>. The invoice will be the same as for a job running on an entire node.</div>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> The amount of memory allocated to your job can be seen by running the command: <pre class="code bashslurm"><span class="co5">$ </span><span class="re3"><span class="kw2">scontrol</span> show job</span> $JOBID     <span class="co1"># searches for value of the &quot;mem&quot; variable</span></pre>
+
+<p>
+ <em class="u">Important</em>: While the job is in the wait queue (<em>PENDING</em>), Slurm estimates the memory allocated to a job based on logical cores. Therefore, if you have reserved physical cores (with <code>--hint=nomultithread</code>), the value indicated can be two times inferior to the expected value. This is updated and becomes correct when the job is started.
+</p>
+</div>
+</li>
+<li class="level1"><div class="li"> To reserve resources on the <code><strong>prepost</strong></code> partition,  you may refer to:  <a href="/eng/jean-zay/cpu/jean-zay-cpu-exec_alloc-mem-eng.html#on_the_prepost_partition" class="wikilink1" title="web:eng:jean-zay:cpu:jean-zay-cpu-exec_alloc-mem-eng">Memory allocation with Slurm on CPU partitions </a>.  The GPU which is available on each node of the <code>prepost</code> partition is  automatically allocated to you without needing to specify the <code>--gres=gpu:1</code> option.</div>
+</li>
+</ul>
+
+</div>
+
+                    <!-- wikipage stop -->
+<!-- InstanceEndEditable -->	
+</div> <!-- dokuidris -->
+<!-- fin du test html -->
+				
+				
+			
+		<div class="clearer">&nbsp;</div>
+	
+		</div><!-- fin margeDoc -->
+	</div><!-- fin document -->
+	
+	
+	
+		
+		</div><!-- fin div .mainContent -->
+		
+		<div class="clearer">&nbsp;</div>
+		
+		</div><!-- fin div .main -->
+		</div><!-- fin div .mainWrapper -->
+		
+		
+<!-- Footer -->		
+				<div id="footerWrapper" ><div id="footer" >
+		<div id="footerContent">
+	     		<span class="maj">
+
+Last update: 
+01/10/2024
+	     		</span>
+			<hr class="accessibilite"/><!-- #BeginLibraryItem "/Library/LiensBasPage.lbi" --><ul class="autresLiens">
+				<li><a href="http://www.cnrs.fr/en" target="ext">CNRS.fr</a></li>
+				<li><a href="/eng/extranet-eng.html">Extranet</a></li>
+				<li><a href="/eng/faqs/index.html">FAQ</a></li>
+				<li><a href="/eng/archives.html">Archives</a></li>
+				<li><a href="/eng/info/nous-ecrire-eng.html">Contacts</a></li> 
+				<li><a href="/eng/info/contacts/alleridris-eng.html">Location Map</a></li>
+				<!--<li><a href="/">Crédits</a></li>-->
+				<li><a href="/eng/info/infos-legales-eng.html">Legal Notices</a></li>
+			</ul><!-- #EndLibraryItem --><div class="clearer">&nbsp;</div>
+		</div><!-- fin div #footerContent -->
+			<div class="clearer">&nbsp;</div>
+		</div><!-- fin div #footer -->
+		</div><!-- fin div #footerWrapper -->
+			
+		<div class="clearer">&nbsp;</div>
+		
+	</div><!-- fin div .pageContent -->
+	</div><!-- fin div .page -->
+	</div><!-- fin div .pageWrapper -->
+
+</div><!-- fin div .bodyWrapper -->
+</body>
+<!-- InstanceEnd --></html>
+
